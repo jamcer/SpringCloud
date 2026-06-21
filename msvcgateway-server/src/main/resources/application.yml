@@ -1,0 +1,88 @@
+resilience4j:
+  circuitbreaker:
+    configs:
+      defecto:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 20s
+        permitted-number-of-calls-in-half-open-state: 4
+        slow-call-duration-threshold: 10s
+        slow-call-rate-threshold: 50
+      products:
+        base-config: defecto
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 10s
+    instances:
+      products:
+        base-config: default
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:9101
+      client:
+        registration:
+          client-app:
+            provider: spring
+            client-id: gateway-app
+            client-secret: 12345
+            authorization-grant-type: authorization_code
+            redirect-uri: http://127.0.0
+            scope:
+              - openid
+              - profile
+            client-name: client-app
+        provider:
+          spring:
+            issuer-uri: http://127.0.0.1:9101
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 5000
+            response-timeout: 5s
+          routes:
+            - id: msvc-oauth
+              uri: lb://msvc-oauth
+              predicates:
+                - Path=/api/security/**
+              filters:
+                - StripPrefix=2
+            - id: msvc-users
+              uri: lb://msvc-users
+              predicates:
+                - Path=/api/users/**
+              filters:
+                - StripPrefix=2
+            - id: msvc-products
+              uri: lb://msvc-products
+              predicates:
+                - Path=/api/products/**
+                # - Method=GET, POST
+                # - Query=color, verde
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: products
+                    statusCodes: 500
+                    fallbackUri: forward:/api/items/5
+                - StripPrefix=2
+                - SampleCookie= Hola mensaje personalizado de products,user,Andres
+            - id: msvc-itemsn
+              uri: lb://msvc-itemsn
+              predicates:
+                - Path=/api/items/**
+              filters:
+                - StripPrefix=2
+                - SampleCookie= Hola mensaje personalizado de items,item,Angel
+                - AddRequestHeader=X-Response-Time,2024-06-01T12:00:00Z
+                - AddRequestHeader=token-request,jamcer
+                - AddResponseHeader=token-response,123456
+                - AddRequestParameter=name, Angel
+                - SetResponseHeader=Content-Type,application/json

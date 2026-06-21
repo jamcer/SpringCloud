@@ -1,0 +1,39 @@
+{
+  "folders": [
+    {
+      "path": "msvc-products"
+    },
+    {
+      "path": "msvc-itemsn"
+    },
+    {
+      "path": "eureka-server"
+    },
+    {
+      "path": "msvcgateway-server"
+    },
+    {
+      "name": "config-server",
+      "path": "config-server"
+    },
+    {
+      "path": "config-repo"
+    },
+    {
+      "name": "libs-msvc-commons",
+      "path": "libs-msvc-commons"
+    },
+    {
+      "name": "msvc-users",
+      "path": "msvc-users"
+    },
+    {
+      "name": "msvc-oauth",
+      "path": "msvc-oauth"
+    }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.compile.nullAnalysis.mode": "disabled",
+  },
+}

@@ -1,0 +1,122 @@
+¡Eso cambia todo! Cuando estás construyendo microservicios 
+(seguramente con Spring Boot o tecnologías similares), el uso de Lambdas, Streams y Optional 
+no es solo por estética: es fundamental para escribir código limpio, evitar el temido 
+NullPointerException en las llamadas entre servicios y procesar datos que vienen de las bases 
+de datos de forma ultra rápida.Dado que necesitas aplicación inmediata, no te conviene ver el 
+curso de forma lineal desde cero. Debes ir directo a lo que vas a escribir mañana mismo en tu 
+trabajo.Aquí tienes la ruta de ataque recomendada para el curso que ya compraste, enfocada 100% 
+en microservicios:1. Ve directo al módulo de OptionalPor qué: En microservicios, cuando buscas un 
+registro en la base de datos (por ejemplo, usuarioRepository.findById(id)), Spring te devuelve un 
+Optional.Qué buscar en el curso: Enfócate en aprender los métodos .map(), .flatMap(), .ifPresent(), 
+y .orElseThrow(). Este último lo usarás todos los días para lanzar excepciones personalizadas (como un 
+UserNotFoundException) que luego tus controladores transformarán en respuestas HTTP 404.2. 
+Salta al módulo de Stream API (Filtrado y Transformación)Por qué: Los microservicios reciben DTOs 
+(Objetos de Transferencia de Datos) y devuelven Entidades, o viceversa. Necesitas transformar listas 
+completas de objetos de un tipo a otro constantemente.Qué buscar en el curso: Domina el uso combinado 
+de .filter() (para validar reglas de negocio en colecciones) y .map() junto con referencias de método 
+(como User::toDTO) para mapear datos.3. Enfócate en Collectors (para las respuestas de tus APIs)Por qué: 
+Cuando consultas datos de otros microservicios o de la base de datos, necesitas agruparlos o darles formato 
+antes de enviarlos como JSON.Qué buscar en el curso: Pon especial atención a .collect(Collectors.toList()) 
+(o .toList() si usas Java moderno) y a Collectors.groupingBy() (espectacular para agrupar elementos, 
+por ejemplo, agrupar transacciones por tipo de moneda antes de enviarlas).
+
+
+un ejemplo real de callback request HTTP completo,
+un ejemplo de payload TMF629 línea por línea,
+o un diagrama simple del flujo subscription → callback → payload.
+un ejemplo real de request y response de /hub,
+una explicación de cuándo usar @type, @baseType y @schemaLocation y cuándo no,
+o un ejemplo de cómo llega luego la notificación al callback.
+
+Aplicaciones web tradicionales de una sola pieza (Monolitos) donde el backend renderiza las vistas (como Thymeleaf, JSP).
+
+
+Más allá de los monolitos tradicionales, el desarrollo web actual se divide principalmente en cuatro grandes enfoques.
+
+1. Single Page Applications (SPA)Las aplicaciones de una sola página cargan el sitio web una sola vez. 
+Cuando el usuario navega, el navegador no recarga la página completa; 
+solo descarga datos (JSON) mediante APIs y actualiza la pantalla dinámicamente.
+
+Características clave:
+La lógica visual corre 100% en el navegador del usuario (Client-Side Rendering).
+Experiencia de usuario fluida y rápida, similar a una aplicación móvil.
+Carga inicial pesada (el usuario debe descargar toda la aplicación al principio).
+
+Desventaja nativa en SEO (posicionamiento en Google), ya que los buscadores ven 
+una página en blanco antes de que ejecute el código.
+
+Frameworks más utilizados:
+React (Mantenido por Meta, el más popular del mercado).
+Angular (Creado por Google, muy usado en entornos corporativos).
+Vue.js (Comunitario, famoso por su curva de aprendizaje suave).
+
+2. Server-Side Rendering Moderno (SSR / Isomórfico)
+
+Es la evolución de los monolitos que mencionabas, pero usando JavaScript moderno. 
+El servidor genera el HTML en tiempo real para cada petición, pero una vez que llega 
+al navegador, se convierte en una aplicación interactiva (proceso llamado hidratación).
+
+Características clave:
+Excelente para SEO, porque el servidor entrega el contenido ya listo para leer.
+Carga inicial muy rápida en cualquier dispositivo.
+Requiere un servidor Node.js activo ejecutándose continuamente para procesar las páginas.
+
+Frameworks más utilizados:
+Next.js (Basado en React, el estándar de la industria para SSR).
+Nuxt (Basado en Vue.js).Remix (Basado en React, enfocado en estándares web).
+
+3. Static Site Generation (SSG / JAMstack)En lugar de generar la página c
+uando el usuario la pide, estas aplicaciones se compilan antes (durante el despliegue). 
+El resultado son archivos HTML, CSS y JS puramente estáticos.
+
+Características clave:
+Velocidad extrema y seguridad máxima (no hay base de datos ni servidor expuestos).
+Costo de servidores casi nulo (se suben a redes de distribución de contenido o CDNs).
+Ideal para blogs, documentación, e-commerce o sitios corporativos que no cambian a cada segundo.
+Si cambias un precio o un texto, generalmente debes volver a compilar el sitio.
+
+Frameworks más utilizados:Astro (El más popular actualmente para sitios enfocados en contenido).
+Gatsby (Basado en React).
+Hugo o Jekyll (Especializados en markdown).
+
+4. MicrofrontendsEs el equivalente a los microservicios, pero en la interfaz de usuario. 
+Una sola aplicación web gigante se divide en partes independientes que se desarrollan y 
+despliegan por separado, unificándose en la pantalla del usuario.
+
+Características clave:
+Permite a diferentes equipos trabajar en la misma web sin estorbarse 
+(ej. un equipo lleva el carrito de compras y otro el catálogo).
+Alta complejidad de configuración técnica.Ideal solo para aplicaciones masivas a escala empresarial.
+
+Tecnologías más utilizadas:
+Module Federation (Herramienta técnica de Webpack/Rspack para unir los bloques).S
+ingle-spa (Framework para gestionar el ciclo de vida de los microfrontends).
+
+
+
+Tipo de Aplicación 	                Pros (Ventajas principales) 	                    Contras (Desventajas principales)
+Monolito Tradicional (Base) 	    Todo el código está en un solo lugar.  	            Recarga completa de pantalla al navegar. 
+                                    Seguridad robusta por diseño. Excelente SEO nativo. Interfaz menos fluida para el usuario. Acoplamiento 
+                                                                                        total entre backend y frontend.
+                                                                                        
+SPA (React, Angular, Vue) 	        Experiencia de usuario ultra fluida.                Carga inicial lenta (descarga todo el JS). Problemas 
+                                    Desacoplamiento total del backend (APIs).           nativos con el SEO. Consume más recursos del dispositivo cliente.
+                                    Ideal para apps con mucha interacción. 	 
+                                    
+SSR Moderno (Next.js, Nuxt) 	    SEO impecable desde el primer segundo. Primera      Requiere un servidor Node.js activo 24/7. Arquitectura y 
+                                    carga visual extremadamente rápida. Combina         depuración más compleja. Mayor consumo de recursos en el 
+                                    interactividad de SPA con poder de servidor. 	    servidor.
+                                    
+SSG / JAMstack (Astro, Gatsby) 	    Velocidad de carga máxima y extrema.                Los cambios de datos requieren recompilar la web. 
+                                    Costo de alojamiento casi nulo (CDNs).              No es apto para datos que cambian en tiempo real. 
+                                    Seguridad total (no hay servidor expuesto). 	    Tiempos de compilación largos en sitios gigantes.
+                                    
+Microfrontends (Module Federation) 	Equipos autónomos trabajando en paralelo.           Complejidad técnica y de configuración muy alta. 
+                                    Despliegues independientes por módulo.              Riesgo de duplicar código y peso de la página. 
+                                    Permite mezclar diferentes tecnologías (React/Vue). Difícil de mantener la consistencia visual.
+
+
+JWT
+Cómo proteger mejor tus claves secretas
+Las diferencias entre algoritmos simétricos y asimétricos
+Cómo implementar la rotación y revocación de tokens en tu backend
